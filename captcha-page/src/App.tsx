@@ -5,7 +5,7 @@ import "./App.css"
 
 function App() {
   const [token, setToken] = useState<string>("")
-
+  // console.log(token);
   return (
     <>
     <div style={{
@@ -13,7 +13,7 @@ function App() {
         top: '50%',
         left: '50%',
         transform: 'translate(-50%, -50%)', }}>
-      <input placeholder='OTP'></input>
+      <input placeholder='OTP'></input><br></br>
       <input placeholder='New password'></input>
 
       <Turnstile onSuccess={(token: SetStateAction<string>) => {
@@ -23,7 +23,8 @@ function App() {
       <button onClick={() => {
         axios.post("http://localhost:3000/reset-password", {
           email: "anchal@gmail.com",
-          otp: "123456",
+          otp: "127108",
+          newPassword: "youareChecked",
           token: token,
         })
       }}>Update password</button>
